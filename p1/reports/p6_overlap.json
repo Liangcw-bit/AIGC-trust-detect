@@ -1,0 +1,15 @@
+{
+  "changed_text": 12350,
+  "different_split": 11094,
+  "mapped": 24000,
+  "teacher_soft_labels.csv": {
+    "holdout": 1830,
+    "train": 8910,
+    "val": 1860
+  },
+  "teacher_val_predictions.csv": {
+    "holdout": 206,
+    "train": 798,
+    "val": 196
+  }
+}

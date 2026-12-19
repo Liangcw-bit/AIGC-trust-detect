@@ -1,0 +1,23 @@
+{
+  "code": {
+    "audit.py": "56d55c48c6d9560398044f6260882b1012e9616c2952eeca2a1425752d4b342c",
+    "core.py": "a5bb85cb4236b720847376313761eaef0f7ebf0d8daae60b29ee749ed3cc6f15",
+    "prepare.py": "44651ea4182af4ded85bc96dbc11c0ce88f8e115399b35e82fafaecedcc8ad3c",
+    "reports.py": "595c6c78b4c9ebcaa26c6f39b10e7d90039c23ed235e5aa447eb4823954abfd3"
+  },
+  "files": {
+    "audit.json": "f0a672be80aa986572eeb941e527566d0252c8262986608ab0b00ed535c7b0f8",
+    "conflicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "holdout.jsonl": "b8e6c9cd077028bc492b553eb735331fd5eb93c2c7e2489908c825049c6088be",
+    "near.json": "cdaab9c3797bd6b225e767e1edba3e73915508a1d56daa746344f65c73145ff0",
+    "reference_vocab.json": "de46ec265730b3994533710bed15153e2903b7aae3b19fd0ed14195087e91a58",
+    "split.json": "2a6a8ae3dfdb66c0c74e4a0af20cc1c5e85a89ce02edee046a1719ad76f94324",
+    "stats.json": "4be47f413cc1723d4ca0d2d959d042e6c0062b18891523e32f2f5fec4c84d14c",
+    "train.jsonl": "53491b414aa6d62e14a692a3af26ab2bd165b0bdad2a03d9b5ed8ab0f51a4c51",
+    "unk.json": "a5dd9a11b2cde0b82ebe3bdbb3dce95f7acb1f3d686c535827d29ab6e49d0f05",
+    "val.jsonl": "fac5874b5f31cc038365bc4e3ef9f0d6a0a07bd6cfa0ad5c51aac7017bf357cd"
+  },
+  "raw_sha256": "260d503c5e1451f6964c25df2071ce88b66c76aa31de96c63c2bb44c3ba61840",
+  "seed": 42,
+  "version": 1
+}

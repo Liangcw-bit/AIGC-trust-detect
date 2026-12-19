@@ -1,0 +1,22 @@
+{
+  "conflicts": 0,
+  "cross_split_overlap": 0,
+  "duplicate_lgt_count": 0,
+  "group_totals_per_split": {
+    "holdout": 600,
+    "train": 2800,
+    "val": 600
+  },
+  "groups_after_merge": 4000,
+  "near_cross_split": 0,
+  "near_pairs": 5,
+  "normalized_changes": {
+    "HWT": 12355,
+    "LGT": 10446
+  },
+  "raw_pairs": 20000,
+  "removed_hwt_repetitions": 16000,
+  "unique_hwt": 4000,
+  "unique_lgt": 20000,
+  "vocab_chars": 7804
+}

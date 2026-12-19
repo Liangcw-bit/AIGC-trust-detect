@@ -1,0 +1,308 @@
+{
+  "holdout": {
+    "Ancient Greek": {
+      "0": {
+        "chars": 102174,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 1148,
+        "mean_length": 681.16,
+        "min_length": 442,
+        "unk_rate": 5.874474234556007e-05
+      },
+      "1": {
+        "chars": 534313,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 1799,
+        "mean_length": 712.4173333333333,
+        "min_length": 422,
+        "unk_rate": 4.469932995704394e-06
+      }
+    },
+    "Arabic": {
+      "0": {
+        "chars": 98804,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 1321,
+        "mean_length": 658.6933333333334,
+        "min_length": 370,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 469466,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 1465,
+        "mean_length": 625.9546666666666,
+        "min_length": 250,
+        "unk_rate": 0.0
+      }
+    },
+    "Classical Chinese": {
+      "0": {
+        "chars": 73664,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 590,
+        "mean_length": 491.0933333333333,
+        "min_length": 266,
+        "unk_rate": 0.0009615786613152723
+      },
+      "1": {
+        "chars": 345408,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 582,
+        "mean_length": 460.544,
+        "min_length": 97,
+        "unk_rate": 0.0008261073183218386
+      }
+    },
+    "Latin": {
+      "0": {
+        "chars": 159728,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 1634,
+        "mean_length": 1064.8533333333332,
+        "min_length": 738,
+        "unk_rate": 7.314218841427736e-06
+      },
+      "1": {
+        "chars": 836481,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 2034,
+        "mean_length": 1115.308,
+        "min_length": 310,
+        "unk_rate": 1.3884993376858158e-06
+      }
+    },
+    "overall": {
+      "0": {
+        "chars": 434370,
+        "docs": 600,
+        "groups": 600,
+        "max_length": 1634,
+        "mean_length": 723.95,
+        "min_length": 266,
+        "unk_rate": 0.00019896696352537626
+      },
+      "1": {
+        "chars": 2185668,
+        "docs": 3000,
+        "groups": 600,
+        "max_length": 2034,
+        "mean_length": 728.556,
+        "min_length": 97,
+        "unk_rate": 0.00015046565713123332
+      }
+    }
+  },
+  "train": {
+    "Ancient Greek": {
+      "0": {
+        "chars": 487091,
+        "docs": 700,
+        "groups": 700,
+        "max_length": 1941,
+        "mean_length": 695.8442857142857,
+        "min_length": 395,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 2543649,
+        "docs": 3500,
+        "groups": 700,
+        "max_length": 3290,
+        "mean_length": 726.7568571428571,
+        "min_length": 321,
+        "unk_rate": 0.0
+      }
+    },
+    "Arabic": {
+      "0": {
+        "chars": 450758,
+        "docs": 700,
+        "groups": 700,
+        "max_length": 1339,
+        "mean_length": 643.94,
+        "min_length": 355,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 2188506,
+        "docs": 3500,
+        "groups": 700,
+        "max_length": 1528,
+        "mean_length": 625.2874285714286,
+        "min_length": 274,
+        "unk_rate": 0.0
+      }
+    },
+    "Classical Chinese": {
+      "0": {
+        "chars": 347007,
+        "docs": 700,
+        "groups": 700,
+        "max_length": 613,
+        "mean_length": 495.7242857142857,
+        "min_length": 279,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 1619866,
+        "docs": 3500,
+        "groups": 700,
+        "max_length": 571,
+        "mean_length": 462.81885714285715,
+        "min_length": 14,
+        "unk_rate": 0.0
+      }
+    },
+    "Latin": {
+      "0": {
+        "chars": 754230,
+        "docs": 700,
+        "groups": 700,
+        "max_length": 2711,
+        "mean_length": 1077.4714285714285,
+        "min_length": 710,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 3923875,
+        "docs": 3500,
+        "groups": 700,
+        "max_length": 2051,
+        "mean_length": 1121.107142857143,
+        "min_length": 95,
+        "unk_rate": 0.0
+      }
+    },
+    "overall": {
+      "0": {
+        "chars": 2039086,
+        "docs": 2800,
+        "groups": 2800,
+        "max_length": 2711,
+        "mean_length": 728.245,
+        "min_length": 279,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 10275896,
+        "docs": 14000,
+        "groups": 2800,
+        "max_length": 3290,
+        "mean_length": 733.9925714285714,
+        "min_length": 14,
+        "unk_rate": 0.0
+      }
+    }
+  },
+  "val": {
+    "Ancient Greek": {
+      "0": {
+        "chars": 100874,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 1327,
+        "mean_length": 672.4933333333333,
+        "min_length": 449,
+        "unk_rate": 5.9819345576359396e-05
+      },
+      "1": {
+        "chars": 530597,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 1220,
+        "mean_length": 707.4626666666667,
+        "min_length": 377,
+        "unk_rate": 9.008319182765283e-06
+      }
+    },
+    "Arabic": {
+      "0": {
+        "chars": 98043,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 1312,
+        "mean_length": 653.62,
+        "min_length": 363,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 469298,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 1291,
+        "mean_length": 625.7306666666667,
+        "min_length": 305,
+        "unk_rate": 0.0
+      }
+    },
+    "Classical Chinese": {
+      "0": {
+        "chars": 74869,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 586,
+        "mean_length": 499.12666666666667,
+        "min_length": 410,
+        "unk_rate": 0.0013144742787507017
+      },
+      "1": {
+        "chars": 349313,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 558,
+        "mean_length": 465.7506666666667,
+        "min_length": 152,
+        "unk_rate": 0.000946299651968821
+      }
+    },
+    "Latin": {
+      "0": {
+        "chars": 162976,
+        "docs": 150,
+        "groups": 150,
+        "max_length": 2235,
+        "mean_length": 1086.5066666666667,
+        "min_length": 693,
+        "unk_rate": 0.0
+      },
+      "1": {
+        "chars": 844947,
+        "docs": 750,
+        "groups": 150,
+        "max_length": 2031,
+        "mean_length": 1126.596,
+        "min_length": 462,
+        "unk_rate": 1.3745515525559786e-06
+      }
+    },
+    "overall": {
+      "0": {
+        "chars": 436762,
+        "docs": 600,
+        "groups": 600,
+        "max_length": 2235,
+        "mean_length": 727.9366666666666,
+        "min_length": 363,
+        "unk_rate": 0.00026643101151456797
+      },
+      "1": {
+        "chars": 2194155,
+        "docs": 3000,
+        "groups": 600,
+        "max_length": 2031,
+        "mean_length": 731.385,
+        "min_length": 152,
+        "unk_rate": 0.0001744112575678298
+      }
+    }
+  }
+}
