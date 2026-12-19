@@ -1,0 +1,21 @@
+[
+  {
+    "group_id": "921376e715acf21ad4ec380247f9a5bda292b4661bd7d1de6e0074762c1df4ee",
+    "language": "Latin",
+    "pairs": [
+      {
+        "holdout_id": "0dcae671d6db3552fd2db715831bbe7f5189c057fba16860168f221e877d03ea",
+        "similarity": 0.9106317411402157,
+        "train_id": "333699f6ab55f67017d2127da09a4a15f3dd1d79ac3d279ccd146ac4de250d76"
+      }
+    ],
+    "text_ids": [
+      "0dcae671d6db3552fd2db715831bbe7f5189c057fba16860168f221e877d03ea",
+      "71365fe33eed1f61cb663e98644b2651ed28756f7e56a63265b4c07b99cde99a",
+      "921376e715acf21ad4ec380247f9a5bda292b4661bd7d1de6e0074762c1df4ee",
+      "beb0cea495dd4f6874feed47934c8e0dad9af34380a44f0176bde106d0de6bae",
+      "c6552f37a23ba0ca1deca32560859ef62e5dffba7b305c87f6ff1eca4adaa2bd",
+      "d965d93b689107a3b8b4b1d344ac70888d9006b18f09da0d1e5d44ef436a95ae"
+    ]
+  }
+]

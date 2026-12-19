@@ -1,23 +1,29 @@
 {
   "code": {
-    "audit.py": "56d55c48c6d9560398044f6260882b1012e9616c2952eeca2a1425752d4b342c",
-    "core.py": "a5bb85cb4236b720847376313761eaef0f7ebf0d8daae60b29ee749ed3cc6f15",
-    "prepare.py": "44651ea4182af4ded85bc96dbc11c0ce88f8e115399b35e82fafaecedcc8ad3c",
+    "audit.py": "adaa283fc70f2fe433c5f69012981b5d8f5246c5ae1369ecf452da7ee60cce78",
+    "core.py": "2c73a7d4390e08fe188eaba6e3e920978b0223b27ec8f1883f443daa36310a06",
+    "prepare.py": "4779aa63ccba3219c6f603467ec1591ab54a4b15f56df9f9a6d593f5268653e3",
     "reports.py": "595c6c78b4c9ebcaa26c6f39b10e7d90039c23ed235e5aa447eb4823954abfd3"
   },
   "files": {
-    "audit.json": "f0a672be80aa986572eeb941e527566d0252c8262986608ab0b00ed535c7b0f8",
-    "conflicts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "holdout.jsonl": "b8e6c9cd077028bc492b553eb735331fd5eb93c2c7e2489908c825049c6088be",
-    "near.json": "cdaab9c3797bd6b225e767e1edba3e73915508a1d56daa746344f65c73145ff0",
-    "reference_vocab.json": "de46ec265730b3994533710bed15153e2903b7aae3b19fd0ed14195087e91a58",
-    "split.json": "2a6a8ae3dfdb66c0c74e4a0af20cc1c5e85a89ce02edee046a1719ad76f94324",
-    "stats.json": "4be47f413cc1723d4ca0d2d959d042e6c0062b18891523e32f2f5fec4c84d14c",
-    "train.jsonl": "53491b414aa6d62e14a692a3af26ab2bd165b0bdad2a03d9b5ed8ab0f51a4c51",
-    "unk.json": "a5dd9a11b2cde0b82ebe3bdbb3dce95f7acb1f3d686c535827d29ab6e49d0f05",
-    "val.jsonl": "fac5874b5f31cc038365bc4e3ef9f0d6a0a07bd6cfa0ad5c51aac7017bf357cd"
+    "audit.json": "e561955d37fbf83f67d73dd152124712947974e8fb6e53b866560b6d05a3916b",
+    "holdout_eligible.json": "13816395d097760540d585145a54008a1462f5173da2f234563c896a4f15fb52",
+    "holdout_flags.json": "45e946d963f94c1cb8af1f3d348980007173bf1f2c7c4f1f08c7a24374967fc2",
+    "near.json": "f290b7621107ab5951581ea95acd1eb9c325bece87e155dd002eb36b2e2019fc",
+    "reference_vocab.json": "8dd6e84881894208b2666c68a452ab4547aa5bf76d369bc337e7ce7c6e849025",
+    "split.json": "b12cd50c6e086ba9974eb3ff4fc7efa3c4df96d0e1488d8abd430fe11c944cb2",
+    "stats.json": "029b00bb0409937a128934e087fa2d5a4906ec1a49b35bde81272041434b2c98",
+    "unk.json": "e426d2a26dac53d999a2753da3cba280a4a27d9463e893bb217a7b407d3ed598"
+  },
+  "p6_inputs": {
+    "data/groups.jsonl": "31a1366bc6193f3e30d4b2e0b26a18f84518bda20b4adb949d80671fa1299493",
+    "data/split.json": "b03ec55f5ad4148642066579bf43b0d3c64fd3a3c207fd259ffa17d2aa0aebba",
+    "data/texts.jsonl": "23feb52d26391243462025bc1e4864bb7bb9a95f80a05a2f7e780aaee1d47b17",
+    "teacher_attributes.csv": "e72b9df479210a484977f8284908fba4563f5730f99a831a9d676ee3500c967a",
+    "teacher_soft_labels.csv": "bdbfb62ad88003d8e442103846d60c0949680533b059a8dc38d0e326cfb5d534",
+    "teacher_val_predictions.csv": "b6dd266988b977368aae9f98cec0bbeccd3f1107268b69ca7f0ddde256d4b85c"
   },
   "raw_sha256": "260d503c5e1451f6964c25df2071ce88b66c76aa31de96c63c2bb44c3ba61840",
-  "seed": 42,
-  "version": 1
+  "seed": "p6-split-v1-2026",
+  "version": 2
 }

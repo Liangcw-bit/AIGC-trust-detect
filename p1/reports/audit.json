@@ -1,22 +1,34 @@
 {
   "conflicts": 0,
-  "cross_split_overlap": 0,
-  "duplicate_lgt_count": 0,
-  "group_totals_per_split": {
-    "holdout": 600,
-    "train": 2800,
-    "val": 600
-  },
-  "groups_after_merge": 4000,
-  "near_cross_split": 0,
+  "cross_split_groups": 0,
+  "eligible_holdout": 3594,
+  "exact_duplicates": 0,
+  "flagged_groups": 1,
+  "groups": 4000,
+  "near_cross_split": 1,
   "near_pairs": 5,
-  "normalized_changes": {
-    "HWT": 12355,
-    "LGT": 10446
-  },
   "raw_pairs": 20000,
   "removed_hwt_repetitions": 16000,
-  "unique_hwt": 4000,
-  "unique_lgt": 20000,
-  "vocab_chars": 7804
+  "seed": "p6-split-v1-2026",
+  "split_counts": {
+    "holdout": 3600,
+    "train": 16800,
+    "val": 3600
+  },
+  "teachers": {
+    "teacher_attributes.csv": {
+      "matched": 900,
+      "split": "train"
+    },
+    "teacher_soft_labels.csv": {
+      "matched": 12600,
+      "split": "train"
+    },
+    "teacher_val_predictions.csv": {
+      "matched": 1200,
+      "split": "val"
+    }
+  },
+  "texts": 24000,
+  "vocab_chars": 7820
 }
