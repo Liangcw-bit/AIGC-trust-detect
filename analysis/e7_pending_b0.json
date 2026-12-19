@@ -1,0 +1,66 @@
+{
+  "status": "blocked_missing_B0_inputs",
+  "generated_by": "scripts/analyze_e7.mjs",
+  "target_dataset": "E3_teacher_val (1,200 val texts; 4 languages x 300; no holdout, no test)",
+  "blocked_output": "analysis/teacher_b0_complementarity.csv",
+  "not_created_reason": "P6 deliverables contain no B0 validation predictions and no B0 vocab.json/tokenizer artifacts (raw_data/, planning docs and try_api.py are local-only and not in the repo). Fabricating rows would be invalid.",
+  "required_inputs": [
+    {
+      "artifact": "B0 validation predictions (P3/P4 model, frozen before test)",
+      "workspace_found": false,
+      "required_fields": [
+        "text_id",
+        "language",
+        "split",
+        "y_true",
+        "pred_b0 (0/1)",
+        "p_ai_b0 or score (optional for Spearman)"
+      ],
+      "constraints": "split must be val for exactly the same 1,200 E3 text_ids; no holdout/test rows"
+    },
+    {
+      "artifact": "B0 vocab.json (P3/P4 tokenizer vocabulary)",
+      "workspace_found": false,
+      "required_fields": [
+        "token/id mapping or vocab size"
+      ],
+      "constraints": "used only to compute UNK ratio buckets on the same E3 val texts; thresholds frozen from train distribution"
+    }
+  ],
+  "planned_metrics_if_unblocked": [
+    "error overlap 4-way table: both_correct, teacher_wrong_b0_right, teacher_right_b0_wrong, both_wrong",
+    "per-slice macro-F1 / recall_0 / recall_1 / error rate for teacher and B0 (same slices as ood_slices.csv)",
+    "Spearman correlation between teacher p_ai and B0 score/probability on val",
+    "conditional accuracy: P(teacher correct | B0 wrong), P(B0 correct | teacher wrong), marginal gain placeholder (no fusion fitted)",
+    "UNK-ratio slices: 0, 0-5%, 5-10%, >10%"
+  ],
+  "planned_output_columns": [
+    "text_id",
+    "language",
+    "group_id",
+    "y_true",
+    "teacher_pred",
+    "teacher_p_ai",
+    "b0_pred",
+    "b0_p_ai",
+    "teacher_correct",
+    "b0_correct",
+    "overlap_category"
+  ],
+  "planned_overlap_categories": [
+    "both_correct",
+    "teacher_wrong_b0_right",
+    "teacher_right_b0_wrong",
+    "both_wrong"
+  ],
+  "manual_annotation_categories": [
+    "short_text",
+    "proper_noun",
+    "modern_word",
+    "high_UNK",
+    "style_imitation",
+    "suspected_label_noise"
+  ],
+  "manual_annotation_note": "error_cases.csv only contains objective heuristic_tags (length, TTR/rep3 quartiles, agreement). Semantic categories (proper_noun, modern_word, style_imitation, suspected_label_noise) require manual review; manual_category is intentionally left blank and not auto-labeled.",
+  "unblocked_action": "Provide the B0 val predictions and vocab.json (or explicit paths); compute locally with no API calls; do not touch holdout/test; then add the complementarity CSV and update ood_error_analysis.md."
+}
