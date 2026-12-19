@@ -1,0 +1,14 @@
+# Official raw data at repo root and partial downloads (keep out of Git; p6/data stays tracked)
+/data/
+*.part
+
+# Local secrets (try_api.py contains a plaintext API key)
+try_api.py
+.env
+
+# OS / editor / runtime noise
+node_modules/
+__pycache__/
+*.tmp
+.DS_Store
+Thumbs.db

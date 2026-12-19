@@ -1,0 +1,34 @@
+{
+  "schema": "p6-attribute-gate-v1",
+  "frozen_before_E5": true,
+  "source_soft_gate": "p6/teacher_gate.json",
+  "model": "deepseek-v4.1-flash",
+  "prompt_id": "TP_ATTR",
+  "k_repeats": 3,
+  "sample": "p6/data/samples/sample_e5_gated.json",
+  "sample_note": "Only languages that passed G1 soft-label gate and have teacher macro-F1 >= 0.75. Arabic excluded (Tier C).",
+  "thresholds": {
+    "teacher_macro_f1_min": 0.75,
+    "attribute_parse_success_min": 0.95,
+    "icc_2_1_min": 0.60,
+    "abs_spearman_min": 0.30,
+    "min_usable_attributes": 3,
+    "severe_boundary_fraction_max": 0.90
+  },
+  "attribute_expected_direction": {
+    "classical_naturalness": "negative",
+    "modern_trace": "positive",
+    "syntactic_regularity": "positive",
+    "repetition": "positive",
+    "rhetorical_naturalness": "negative",
+    "stylistic_consistency": "positive"
+  },
+  "direction_rationale": "y_true=1 means AI-generated. classical_naturalness and rhetorical_naturalness are expected to be lower for AI; modern_trace, syntactic_regularity, repetition, and stylistic_consistency are expected to be higher for AI. These signs are fixed before E5 and are not changed after seeing E5.",
+  "gate_rule": "For each language: attribute_enabled=true only if the language passed G1 soft labels, teacher macro-F1 >= 0.75, attribute parse success >= 0.95, and at least 3 attributes satisfy all of: ICC(2,1) >= 0.60, |Spearman(mean score, y_true)| >= 0.30, Spearman sign equals the pre-registered direction, and no severe 0/100 boundary concentration (max(fraction at 0, fraction at 100) < 0.90).",
+  "outputs": {
+    "attributes_csv": "p6/teacher_attributes.csv",
+    "validation_md": "p6/analysis/attribute_validation.md",
+    "validation_csv": "p6/analysis/attribute_validation.csv",
+    "pairwise_correlation_csv": "p6/analysis/attribute_pairwise_correlation.csv"
+  }
+}

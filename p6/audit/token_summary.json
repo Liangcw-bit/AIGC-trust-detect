@@ -1,0 +1,399 @@
+{
+  "schema": "p6-token-summary-v1",
+  "source": "p6/cache/**/*.jsonl (all E1-E5 shards, including archived exploratory/bug runs)",
+  "as_of_call_max_created_at": "2026-12-18T20:10:56.394Z",
+  "as_of_call_min_created_at": "2026-12-18T17:55:24.724Z",
+  "budget": {
+    "hard_cap_tokens": 150000000,
+    "spent_tokens": 73890041,
+    "remaining_tokens": 76109959,
+    "utilization_pct": 49.26,
+    "reserve_tokens": 7500000,
+    "remaining_stage_budget_tokens": 68609959,
+    "remaining_including_reserve_tokens": 76109959,
+    "stage_cap_sum_tokens": 142500000,
+    "total_within_hard_cap": true,
+    "all_stages_within_caps": true,
+    "hard_stop_triggered": false,
+    "hard_stop_note": "No call was made after E5; E6/E7/E9 used zero API tokens. Unused budget is not forcibly consumed."
+  },
+  "totals": {
+    "calls": 147207,
+    "unique_text_ids_across_caches": 13950,
+    "prompt_tokens": 72856827,
+    "completion_tokens": 1033214,
+    "reasoning_tokens": 2227,
+    "total_tokens": 73890041,
+    "accounted_tokens": 73890041,
+    "parse_ok": 147145,
+    "parse_failed": 62,
+    "http_errors": 0,
+    "error_rows": 0,
+    "empty_response_text_rows": 58,
+    "usage_estimated_rows": 0
+  },
+  "by_logical_phase": {
+    "E1": {
+      "calls": 2505,
+      "unique_text_ids": 200,
+      "tokens": 1207844,
+      "prompt_tokens": 1189772,
+      "completion_tokens": 18072,
+      "reasoning_tokens": 2227,
+      "stage_cap_tokens": 2500000,
+      "stage_utilization_pct": 48.31,
+      "within_stage_cap": true,
+      "parse_ok": 2446,
+      "parse_failed": 59,
+      "http_errors": 0,
+      "empty_response_text_rows": 58,
+      "split_distribution": {
+        "train": 2505
+      },
+      "language_distribution": {
+        "Ancient Greek": 631,
+        "Arabic": 625,
+        "Classical Chinese": 625,
+        "Latin": 624
+      }
+    },
+    "E2": {
+      "calls": 4000,
+      "unique_text_ids": 400,
+      "tokens": 1949690,
+      "prompt_tokens": 1925690,
+      "completion_tokens": 24000,
+      "reasoning_tokens": 0,
+      "stage_cap_tokens": 6000000,
+      "stage_utilization_pct": 32.49,
+      "within_stage_cap": true,
+      "parse_ok": 4000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "empty_response_text_rows": 0,
+      "split_distribution": {
+        "train": 4000
+      },
+      "language_distribution": {
+        "Ancient Greek": 1000,
+        "Arabic": 1000,
+        "Classical Chinese": 1000,
+        "Latin": 1000
+      }
+    },
+    "E3": {
+      "calls": 12000,
+      "unique_text_ids": 1200,
+      "tokens": 5823860,
+      "prompt_tokens": 5751860,
+      "completion_tokens": 72000,
+      "reasoning_tokens": 0,
+      "stage_cap_tokens": 10000000,
+      "stage_utilization_pct": 58.24,
+      "within_stage_cap": true,
+      "parse_ok": 12000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "empty_response_text_rows": 0,
+      "split_distribution": {
+        "val": 12000
+      },
+      "language_distribution": {
+        "Ancient Greek": 3000,
+        "Arabic": 3000,
+        "Classical Chinese": 3000,
+        "Latin": 3000
+      }
+    },
+    "E4": {
+      "calls": 126000,
+      "unique_text_ids": 12600,
+      "tokens": 63250790,
+      "prompt_tokens": 62494790,
+      "completion_tokens": 756000,
+      "reasoning_tokens": 0,
+      "stage_cap_tokens": 120000000,
+      "stage_utilization_pct": 52.71,
+      "within_stage_cap": true,
+      "parse_ok": 126000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "empty_response_text_rows": 0,
+      "split_distribution": {
+        "train": 126000
+      },
+      "language_distribution": {
+        "Ancient Greek": 42000,
+        "Classical Chinese": 42000,
+        "Latin": 42000
+      }
+    },
+    "E5": {
+      "calls": 2702,
+      "unique_text_ids": 900,
+      "tokens": 1657857,
+      "prompt_tokens": 1494715,
+      "completion_tokens": 163142,
+      "reasoning_tokens": 0,
+      "stage_cap_tokens": 4000000,
+      "stage_utilization_pct": 41.45,
+      "within_stage_cap": true,
+      "parse_ok": 2699,
+      "parse_failed": 3,
+      "http_errors": 0,
+      "empty_response_text_rows": 0,
+      "split_distribution": {
+        "train": 2702
+      },
+      "language_distribution": {
+        "Ancient Greek": 900,
+        "Classical Chinese": 902,
+        "Latin": 900
+      }
+    }
+  },
+  "by_cache_dir": {
+    "E1_debug_extra_prompt_sha_bug": {
+      "logical_phase": "E1",
+      "shards": [
+        "Ancient_Greek.jsonl"
+      ],
+      "calls": 6,
+      "tokens": 2532,
+      "parse_ok": 6,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "debug": 6
+      },
+      "prompt_ids": {
+        "TP0": 6
+      }
+    },
+    "E1_model_probe": {
+      "logical_phase": "E1",
+      "shards": [
+        "calls.jsonl"
+      ],
+      "calls": 95,
+      "tokens": 49748,
+      "parse_ok": 48,
+      "parse_failed": 47,
+      "http_errors": 0,
+      "purposes": {
+        "model_probe": 95
+      },
+      "prompt_ids": {
+        "TP0": 95
+      }
+    },
+    "E1_pilot": {
+      "logical_phase": "E1",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Arabic.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 1000,
+      "tokens": 480560,
+      "parse_ok": 1000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "pilot": 1000
+      },
+      "prompt_ids": {
+        "TP0": 1000
+      }
+    },
+    "E1_pilot_failed_reasoning_max16": {
+      "logical_phase": "E1",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Arabic.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 12,
+      "tokens": 5820,
+      "parse_ok": 0,
+      "parse_failed": 12,
+      "http_errors": 0,
+      "purposes": {
+        "pilot": 12
+      },
+      "prompt_ids": {
+        "TP0": 12
+      }
+    },
+    "E1_pilot_prompt_sha_bug": {
+      "logical_phase": "E1",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Arabic.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 1392,
+      "tokens": 669184,
+      "parse_ok": 1392,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "pilot": 1392
+      },
+      "prompt_ids": {
+        "TP0": 1392
+      }
+    },
+    "E2_dev__deepseek-v4.1-flash__TP0": {
+      "logical_phase": "E2",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Arabic.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 2000,
+      "tokens": 970345,
+      "parse_ok": 2000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "prompt_model_selection": 2000
+      },
+      "prompt_ids": {
+        "TP0": 2000
+      }
+    },
+    "E2_dev__deepseek-v4.1-flash__TP1": {
+      "logical_phase": "E2",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Arabic.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 2000,
+      "tokens": 979345,
+      "parse_ok": 2000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "prompt_model_selection": 2000
+      },
+      "prompt_ids": {
+        "TP1": 2000
+      }
+    },
+    "E3_teacher_val": {
+      "logical_phase": "E3",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Arabic.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 12000,
+      "tokens": 5823860,
+      "parse_ok": 12000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "teacher_validation": 12000
+      },
+      "prompt_ids": {
+        "TP1": 12000
+      }
+    },
+    "E4": {
+      "logical_phase": "E4",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 126000,
+      "tokens": 63250790,
+      "parse_ok": 126000,
+      "parse_failed": 0,
+      "http_errors": 0,
+      "purposes": {
+        "teacher_train_soft_labels": 126000
+      },
+      "prompt_ids": {
+        "TP1": 126000
+      }
+    },
+    "E5": {
+      "logical_phase": "E5",
+      "shards": [
+        "Ancient_Greek.jsonl",
+        "Classical_Chinese.jsonl",
+        "Latin.jsonl"
+      ],
+      "calls": 2702,
+      "tokens": 1657857,
+      "parse_ok": 2699,
+      "parse_failed": 3,
+      "http_errors": 0,
+      "purposes": {
+        "attribute_feasibility": 2702
+      },
+      "prompt_ids": {
+        "TP_ATTR": 2702
+      }
+    }
+  },
+  "by_purpose": {
+    "debug": {
+      "calls": 6,
+      "tokens": 2532,
+      "parseOk": 6,
+      "parseFailed": 0
+    },
+    "model_probe": {
+      "calls": 95,
+      "tokens": 49748,
+      "parseOk": 48,
+      "parseFailed": 47
+    },
+    "pilot": {
+      "calls": 2404,
+      "tokens": 1155564,
+      "parseOk": 2392,
+      "parseFailed": 12
+    },
+    "prompt_model_selection": {
+      "calls": 4000,
+      "tokens": 1949690,
+      "parseOk": 4000,
+      "parseFailed": 0
+    },
+    "teacher_validation": {
+      "calls": 12000,
+      "tokens": 5823860,
+      "parseOk": 12000,
+      "parseFailed": 0
+    },
+    "teacher_train_soft_labels": {
+      "calls": 126000,
+      "tokens": 63250790,
+      "parseOk": 126000,
+      "parseFailed": 0
+    },
+    "attribute_feasibility": {
+      "calls": 2702,
+      "tokens": 1657857,
+      "parseOk": 2699,
+      "parseFailed": 3
+    }
+  },
+  "notes": [
+    "Logical phases E1..E5 are assigned by cache directory prefix; raw row.phase is recorded separately in token_ledger.csv (e.g. E2 dev rows record phase=E2_dev).",
+    "E1 includes archived exploratory runs (model probe, prompt_sha bug reruns, failed reasoning/max_tokens experiment); all calls are retained and counted.",
+    "Stage caps: E1 2.5M, E2 6M, E3 10M, E4 120M, E5 4M; reserve 7.5M; hard cap 150M.",
+    "No test/holdout rows are present in caches; E4 is train-only and only for soft-label-enabled languages."
+  ]
+}

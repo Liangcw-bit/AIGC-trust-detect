@@ -1,0 +1,3 @@
+dir,prompt_id,model,parse_success,mean_tokens_per_call,avg_language_macro_f1,worst_language_macro_f1,tokens,n
+E2_dev__deepseek-v4.1-flash__TP0,TP0,deepseek-v4.1-flash,1,485.17,0.8145,0.7088,970345,400
+E2_dev__deepseek-v4.1-flash__TP1,TP1,deepseek-v4.1-flash,1,489.67,0.83,0.6435,979345,400

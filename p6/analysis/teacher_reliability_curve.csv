@@ -1,0 +1,51 @@
+language,bin_low,bin_high,n,mean_p_ai,empirical_ai_rate
+Ancient Greek,0,0.1,93,0,0.086
+Ancient Greek,0.1,0.2,37,0.1,0.1622
+Ancient Greek,0.2,0.3,21,0.2,0.2857
+Ancient Greek,0.3,0.4,17,0.3,0.4118
+Ancient Greek,0.4,0.5,16,0.4,0.5625
+Ancient Greek,0.5,0.6,5,0.5,1
+Ancient Greek,0.6,0.7,19,0.6,0.9474
+Ancient Greek,0.7,0.8,13,0.7,1
+Ancient Greek,0.8,0.9,14,0.8,0.9286
+Ancient Greek,0.9,1,65,0.9754,1
+Arabic,0,0.1,156,0,0.1154
+Arabic,0.1,0.2,23,0.1,0.6087
+Arabic,0.2,0.3,21,0.2,0.9048
+Arabic,0.3,0.4,14,0.3,0.9286
+Arabic,0.4,0.5,18,0.4,1
+Arabic,0.5,0.6,16,0.5,1
+Arabic,0.6,0.7,8,0.6,1
+Arabic,0.7,0.8,10,0.7,1
+Arabic,0.8,0.9,9,0.8,1
+Arabic,0.9,1,25,0.928,1
+Classical Chinese,0,0.1,148,0,0.027
+Classical Chinese,0.1,0.2,8,0.1,0.375
+Classical Chinese,0.2,0.3,11,0.2,0.9091
+Classical Chinese,0.3,0.4,7,0.3,1
+Classical Chinese,0.4,0.5,7,0.4,1
+Classical Chinese,0.5,0.6,8,0.5,1
+Classical Chinese,0.6,0.7,15,0.6,1
+Classical Chinese,0.7,0.8,20,0.7,1
+Classical Chinese,0.8,0.9,18,0.8,1
+Classical Chinese,0.9,1,58,0.9655,1
+Latin,0,0.1,135,0,0.0222
+Latin,0.1,0.2,13,0.1,0.0769
+Latin,0.2,0.3,8,0.2,0.375
+Latin,0.3,0.4,7,0.3,0.8571
+Latin,0.4,0.5,4,0.4,1
+Latin,0.5,0.6,13,0.5,1
+Latin,0.6,0.7,12,0.6,1
+Latin,0.7,0.8,14,0.7,1
+Latin,0.8,0.9,28,0.8,1
+Latin,0.9,1,66,0.9515,1
+ALL,0,0.1,532,0,0.062
+ALL,0.1,0.2,81,0.1,0.2963
+ALL,0.2,0.3,61,0.2,0.623
+ALL,0.3,0.4,45,0.3,0.7333
+ALL,0.4,0.5,45,0.4,0.8444
+ALL,0.5,0.6,42,0.5,1
+ALL,0.6,0.7,54,0.6,0.9815
+ALL,0.7,0.8,57,0.7,1
+ALL,0.8,0.9,69,0.8,0.9855
+ALL,0.9,1,214,0.9598,1

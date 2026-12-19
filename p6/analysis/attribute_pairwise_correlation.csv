@@ -1,0 +1,46 @@
+language,attribute_a,attribute_b,n_texts,spearman_rho,abs_rho,high_collinearity_ge_0_7
+Ancient Greek,classical_naturalness,modern_trace,300,-0.6139,0.6139,false
+Ancient Greek,classical_naturalness,syntactic_regularity,300,0.7391,0.7391,true
+Ancient Greek,classical_naturalness,repetition,300,-0.3498,0.3498,false
+Ancient Greek,classical_naturalness,rhetorical_naturalness,300,0.9039,0.9039,true
+Ancient Greek,classical_naturalness,stylistic_consistency,300,0.8578,0.8578,true
+Ancient Greek,modern_trace,syntactic_regularity,300,-0.1468,0.1468,false
+Ancient Greek,modern_trace,repetition,300,0.2925,0.2925,false
+Ancient Greek,modern_trace,rhetorical_naturalness,300,-0.3935,0.3935,false
+Ancient Greek,modern_trace,stylistic_consistency,300,-0.3886,0.3886,false
+Ancient Greek,syntactic_regularity,repetition,300,-0.1452,0.1452,false
+Ancient Greek,syntactic_regularity,rhetorical_naturalness,300,0.8992,0.8992,true
+Ancient Greek,syntactic_regularity,stylistic_consistency,300,0.9091,0.9091,true
+Ancient Greek,repetition,rhetorical_naturalness,300,-0.2889,0.2889,false
+Ancient Greek,repetition,stylistic_consistency,300,-0.197,0.197,false
+Ancient Greek,rhetorical_naturalness,stylistic_consistency,300,0.946,0.946,true
+Classical Chinese,classical_naturalness,modern_trace,300,-0.9805,0.9805,true
+Classical Chinese,classical_naturalness,syntactic_regularity,300,0.8154,0.8154,true
+Classical Chinese,classical_naturalness,repetition,300,-0.6237,0.6237,false
+Classical Chinese,classical_naturalness,rhetorical_naturalness,300,0.9566,0.9566,true
+Classical Chinese,classical_naturalness,stylistic_consistency,300,0.9175,0.9175,true
+Classical Chinese,modern_trace,syntactic_regularity,300,-0.7763,0.7763,true
+Classical Chinese,modern_trace,repetition,300,0.5974,0.5974,false
+Classical Chinese,modern_trace,rhetorical_naturalness,300,-0.9327,0.9327,true
+Classical Chinese,modern_trace,stylistic_consistency,300,-0.8996,0.8996,true
+Classical Chinese,syntactic_regularity,repetition,300,-0.5637,0.5637,false
+Classical Chinese,syntactic_regularity,rhetorical_naturalness,300,0.8277,0.8277,true
+Classical Chinese,syntactic_regularity,stylistic_consistency,300,0.819,0.819,true
+Classical Chinese,repetition,rhetorical_naturalness,300,-0.6482,0.6482,false
+Classical Chinese,repetition,stylistic_consistency,300,-0.5582,0.5582,false
+Classical Chinese,rhetorical_naturalness,stylistic_consistency,300,0.9335,0.9335,true
+Latin,classical_naturalness,modern_trace,300,-0.2852,0.2852,false
+Latin,classical_naturalness,syntactic_regularity,300,0.8818,0.8818,true
+Latin,classical_naturalness,repetition,300,-0.2745,0.2745,false
+Latin,classical_naturalness,rhetorical_naturalness,300,0.9431,0.9431,true
+Latin,classical_naturalness,stylistic_consistency,300,0.9399,0.9399,true
+Latin,modern_trace,syntactic_regularity,300,-0.0805,0.0805,false
+Latin,modern_trace,repetition,300,0.126,0.126,false
+Latin,modern_trace,rhetorical_naturalness,300,-0.2153,0.2153,false
+Latin,modern_trace,stylistic_consistency,300,-0.2113,0.2113,false
+Latin,syntactic_regularity,repetition,300,-0.2562,0.2562,false
+Latin,syntactic_regularity,rhetorical_naturalness,300,0.9348,0.9348,true
+Latin,syntactic_regularity,stylistic_consistency,300,0.9367,0.9367,true
+Latin,repetition,rhetorical_naturalness,300,-0.2967,0.2967,false
+Latin,repetition,stylistic_consistency,300,-0.2116,0.2116,false
+Latin,rhetorical_naturalness,stylistic_consistency,300,0.9547,0.9547,true
