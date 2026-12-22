@@ -1,3 +1,0 @@
-# Preserve exact bytes so audit/artifact_manifest.csv sha256 values remain valid
-# on checkout across Windows/macOS/Linux collaborators.
-* -text
