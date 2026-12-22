@@ -1,0 +1,6 @@
+/.local/
+/raw_data/
+/runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/

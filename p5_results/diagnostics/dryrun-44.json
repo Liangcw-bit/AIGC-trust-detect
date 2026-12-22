@@ -1,0 +1,20 @@
+{
+  "model_version": "p5-ref-v1-seed44-epoch10",
+  "status": "validation_only",
+  "thresholds": {
+    "Ancient Greek": 0.043679414308013254,
+    "Arabic": -0.053537345957796134,
+    "Classical Chinese": 0.04136964121310793,
+    "Latin": 0.010853512139819443
+  },
+  "rows": 3600,
+  "zip_sha256": "650ff66d5586d6a3c6535ef5060167ff0aacdfe913d9a4330c84c870d0b284eb",
+  "replay_us_per_row": {
+    "K1-seed44": 13.1,
+    "K2-seed44": 13.28,
+    "K2-light-seed44": 13.11,
+    "K2-downweight-seed44": 13.14,
+    "K2-high-seed44": 13.12
+  },
+  "raw_text_checks": 8
+}

@@ -1,0 +1,79 @@
+{
+  "config": {
+    "version": "kdl-v2",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 60,
+    "lr": 0.01,
+    "experiments": {
+      "K1": {
+        "kd_weight": 0.0,
+        "confidence": "all"
+      },
+      "K2": {
+        "kd_weight": 0.5,
+        "confidence": "all"
+      },
+      "K2-light": {
+        "kd_weight": 0.1,
+        "confidence": "all"
+      },
+      "K2-downweight": {
+        "kd_weight": 0.5,
+        "confidence": "downweight"
+      },
+      "K2-high": {
+        "kd_weight": 0.5,
+        "confidence": "high"
+      }
+    }
+  },
+  "torch": "2.6.0+cu124",
+  "sklearn": "1.7.2",
+  "model_versions": {
+    "42": "p5-ref-v1-seed42-epoch10",
+    "43": "p5-ref-v1-seed43-epoch10",
+    "44": "p5-ref-v1-seed44-epoch10"
+  },
+  "enabled": [
+    "Ancient Greek",
+    "Classical Chinese",
+    "Latin"
+  ],
+  "n_targets": 12600,
+  "inputs_sha256": {
+    "p1/reports/split.json": "b12cd50c6e086ba9974eb3ff4fc7efa3c4df96d0e1488d8abd430fe11c944cb2",
+    "teacher_gate.json": "00377c328c5922fe3b58ce16175f29bfe8a86eb61469b59130c914f2161f613e",
+    "teacher_soft_labels.csv": "bdbfb62ad88003d8e442103846d60c0949680533b059a8dc38d0e326cfb5d534",
+    "scores-42.csv": "7afd855fb81380a2a35e8c3ab1d285b5e370c2c0373177daf093bc9cd0dd4e57",
+    "scores-43.csv": "57b0e733c9a9f4fa3442a774c9d240651d7c3420d4946429b45578a58619f56a",
+    "scores-44.csv": "391e2c90c8c0296fb97a381be0e6b8b0f0382f94e31814ab767b509fa6ac88a2"
+  },
+  "outputs_sha256": {
+    "K1-seed42.json": "d44b806888983e8ec30ed3a4419c8f5189bfba2f81ffeb3624c5001d6b323ff1",
+    "K1-seed43.json": "2b8877b8b346e70cf1cd034bbeaa1b061df11ed67df3db2b4e9a2bfb2fc9734f",
+    "K1-seed44.json": "493e6927c5c472df44c5dc7fd4330696fb697a64e11f52a28c0f06ac7384b89c",
+    "K2-downweight-seed42.json": "133414f19be51256c9873f481c556e2ae8558ad2024c647761be4a36c4d38cf8",
+    "K2-downweight-seed43.json": "24a6f9154f1610711658db6d3d01e0397baa706eb7a886ef6f9f60ce36794eb1",
+    "K2-downweight-seed44.json": "1e8591f7b32d15dfa92beab3f2e65e47d493009ed9eda96e11ea7b9cc97fa901",
+    "K2-high-seed42.json": "8ab6a6001c784771cc9a65b23bed6ad493187925d23a08104c0e09266504f61a",
+    "K2-high-seed43.json": "6738ccf8665e79945e67808fa43e3bc0a331e545884fe20669cb46210547ba24",
+    "K2-high-seed44.json": "de336484043837a1c22c966e62dde291797af116ff04b8a50dfbc53fab6554f3",
+    "K2-light-seed42.json": "8eaab4c774f41ad8017380f4d4baf69fede714d62956d6c1ed774cd7ba426c15",
+    "K2-light-seed43.json": "205494e61760949f3f87c5ba519fcfacedd1c2e444c1cae62c76fc69e33e653d",
+    "K2-light-seed44.json": "4896d18f2102647b9468fab44180e7fb7a363de54d32c27f1b1c9ebc318ab17f",
+    "K2-seed42.json": "5c6bca4d143969bd16140c29b06cee426b724b3bab11dc8c45570071ff8f79e8",
+    "K2-seed43.json": "26e372bcc5e9ae7b6a291cdd654c2086a4623a9ca5a752c0906be1f9fbaeae3a",
+    "K2-seed44.json": "395a073dd5a99796c52a5b131063499ca71779ddeef6f63b632f2bfca486a553",
+    "experiments.csv": "5e40b2fa4c6363be7754fc2da57b1003ce7d4fb9e9888a30e9c9bc4e7e3b4670",
+    "fusion_cv.csv": "b4b61071821dfbe4999b1e81c1b5b890d6f645cba4157edb569057bf53284eb5",
+    "metrics.csv": "2c74cd287993d6d55ae6aae0a8f626eca45f129f08d915406b94f6b9ca2b7da0",
+    "summary.csv": "37005476d29e265dabaa1148e3f494458c1cfe07922cfd31062b2388a357c95c",
+    "val-42.csv.gz": "f413c44f9b56e7d0501723f197cc8bccd26a9654701581e3fbeb08765f088929",
+    "val-43.csv.gz": "c3d9e2b583fc221aa62cfafa4a38dc4812d561d23a160baaca528f5c487811ef",
+    "val-44.csv.gz": "16ea5a73eb57c01b5c74afcc4a4f0ba4498b4e63f4a746104c80fcef69ad4ef3"
+  }
+}
