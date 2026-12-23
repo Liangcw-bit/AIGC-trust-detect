@@ -1,0 +1,13 @@
+{
+  "version": "kdl-v2",
+  "seeds": [42, 43, 44],
+  "epochs": 60,
+  "lr": 0.01,
+  "experiments": {
+    "K1": {"kd_weight": 0.0, "confidence": "all"},
+    "K2": {"kd_weight": 0.5, "confidence": "all"},
+    "K2-light": {"kd_weight": 0.1, "confidence": "all"},
+    "K2-downweight": {"kd_weight": 0.5, "confidence": "downweight"},
+    "K2-high": {"kd_weight": 0.5, "confidence": "high"}
+  }
+}
