@@ -1,58 +1,32 @@
-# P6 教师信号与审计
+# Task 2 · P2 基线重跑与候选提交（2026-12-22）
 
-> 仓库根目录即 P6 交付目录（不再有 `p6/` 子目录）；官方原始数据、方案文档和 `try_api.py` 仅本地保留、不在仓库内。
->
-> **状态**：E0–E7、E9 已完成；E8（KD-X）默认关闭、未执行。教师 API 调用已全部结束（147,207 次 / 73,890,041 tokens，占 150M 硬上限的 49.26%），后续步骤均为离线、0 tokens。**不要调用教师 API；不要使用测试集或 holdout 调参**（工作区没有测试集，holdout 由 P7/P2 保留作单次最终评估）。
+[官方规则与提交指南](https://github.com/NLP2CT/COLING-2027-Workshop-AIGCTrustDetect/blob/main/shared-tasks/track2.html#L106-L161)。仅供本次 Task 2。未上传 Codabench。本包是 P2 基线，不代替团队 B0/KD 的最终决策。
 
-- 教师：`deepseek-v4.1-flash`；最终 prompt `TP1`（E3/E4）、`TP_ATTR`（E5）；k=10（E3/E4）、k=3（E5）；G1 阈值在 E3 前冻结，未事后调整。
-- G1 结论：Ancient Greek、Classical Chinese、Latin 为 Tier B，启用软标签；Arabic 为 Tier C（`ai_recall 0.4533 < 0.50`），不启用软标签，P5 使用 B0 fallback。E5 属性门全部失败（`attribute_enabled=false`）。
-- E3 平衡验证（1,200 篇）：macro-F1 **0.8573**、accuracy 0.8600、`recall_0=0.9967`、`recall_1=0.7233`。E4 训练软标签（12,600 篇，自然 1:5 先验）：accuracy 0.8527、macro-F1 0.7970（不可与 E3 直接比较）。
-- 审计状态：`pass_with_documented_exceptions`；B0 互补性/UNK 切片因缺少 B0 预测与 `vocab.json` 处于 blocked。E8 默认关闭。
+## 结果
 
-## 顶层文件（先看这些）
+|模型|零阈值 Macro-F1|验证集调阈后|古希腊语|阿拉伯语|古汉语|拉丁语|TN / FP / FN / TP|
+|---|---:|---:|---:|---:|---:|---:|---|
+|A，seed 42、43、44 各自|97.98%|98.16%|98.62%|96.46%|97.97%|99.60%|584 / 16 / 21 / 2979|
+|B，确定性|63.72%|71.45%|61.85%|69.04%|89.46%|50.11%|263 / 337 / 167 / 2833|
 
-| 文件 | 用途 |
-|---|---|
-| `README.md` | 本说明：目录、文件与状态速览 |
-| `HANDOFF_P5.md` | P5 交接：语言门控、软标签字段、使用规则与风险 |
-| `HANDOFF_P7_P2.md` | P7/P2 交接：验证预测、E8 边界、B0 契约、审计与例外 |
-| `run_p6.md` | 运行/复现手册：命令顺序、预算、副作用与核查口径 |
-| `compliance_record.md` | G0 合规记录（仅用户转述的官方答复；原始 .eml/截图不在工作区） |
-| `teacher_gate.json` | **唯一语言开关**：Tier、`soft_label_enabled`、`attribute_enabled`、原因 |
-| `teacher_soft_labels.csv` | 12,600 行训练软标签（3 个启用语言，仅 train）；P5 主用，优先 `p_ai_smooth` |
-| `teacher_val_predictions.csv` | 1,200 行 E3 验证预测（含 `p_ai`、`p_ai_smooth`、`majority_label` 等） |
-| `teacher_validation.csv` / `teacher_validation_report.md` | E3 分语言指标、校准与验证报告 |
-| `teacher_e4_quality_report.md` | E4 软标签质量报告（字段/平滑公式/分语言质量） |
-| `teacher_attributes.csv` | 900 行 E5 属性子集；全部门控失败，仅研究性使用 |
-| `teacher_group_pairs.csv` | 10,500 行训练组对（E6 探索性组内排序信号） |
+以上是同一开发验证集上的结果，阈值也在此选取，并非泛化估计。三次 A 的调阈 Macro-F1 标准差为零，仅反映求解器种子差异。A 并列按固定顺序取 seed 42，阈值 0.06605263471179385。全部四份模型重载后验证分数逐项一致。
 
-## 目录
+- experiments.csv：实验登记。results/validation.metrics.csv：两种阈值、各语言与整体、两类 F1、混淆矩阵、训练与单篇耗时。矩阵行是真值，列是预测，类别顺序 0、1。
+- results/split.json：沿用 P2 的临时划分算法，非 P1 正式交付。NFC、折叠空白，按原文绑定 5 篇生成文本。规范化后无完全重复。按语种和原文排序，Python Random(42) 依次洗牌，每语种 700/150/150 组，合计 16800/3600/3600 篇。未排除同作品或相似来源；旧项目曾全量三折探索。本轮不启用团队预留的 holdout。
+- A：保留大小写，字符 2–3 gram、非负哈希 524288 维、次线性 TF-IDF，balanced LinearSVC，C=1。B：两类训练字符计数，字符并集及 UNK 加一平滑，平均 log P_G − log P_H。仅训练分区拟合。对验证分数枚举边界，按两类 F1 均值选择全局阈值，严格大于才判 1。
+- results/frozen.json：胜出模型、阈值和指纹。results/manifest.json：输入输出指纹。测试文件仅用于独立推理和格式核验；分类器只接收单篇文本，不使用 ID、语种或跨样本统计，不调用 API。无测试真值，不能计算官方 F1。
+- prediction.zip：唯一根文件 prediction.json。已检查 7031 个唯一 ID 与原顺序一致，字段仅 id 和整数 label（0 人类，1 生成）。Codabench 在提交期间只反馈格式检查。不要把代码或模型放入预测 ZIP。
 
-| 目录 | 内容 |
-|---|---|
-| `scripts/` | 全部 `.mjs` 脚本（准备/运行/分析/下载/探测/公共库）；**从仓库根目录运行**，如 `node scripts/analyze_e9.mjs` |
-| `config/` | 冻结配置：`teacher_config.json`、`prompts.json`、`attribute_gate.json` |
-| `data/` | 冻结数据：`texts.jsonl`（24,000 篇：train 16,800 / val 3,600 / holdout 3,600）、`groups.jsonl`、`split.json`、`samples/` |
-| `cache/` | 原始 API 调用缓存（10 个目录、32 个分片，逐行含完整 request/response/usage）；**不要删改**，默认不入库 |
-| `analysis/` | E1–E9 分析明细与报告：E4 质量明细、E3 完整 JSON/错误案例、E5 属性验证、E6 `stability.md`、E7 `ood_error_analysis.md`、E1 `pilot_report.json` 等 |
-| `audit/` | `teacher_cache.jsonl`（合并缓存 147,207 行 / 617,692,785 bytes）、`token_ledger.csv`、`token_summary.json`、`e9_audit.json`、`artifact_manifest.csv` |
-| `progress/` | 各阶段断点续跑进度快照 |
-| `logs/` | E4/E5 运行日志（E1–E3 未保留完整 stdout） |
+## 复现
 
-## 下游最小用法
+在 P2 的上级目录放置原始 2_train.json、2_test.json；使用 Python 3.12.4、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、joblib 1.4.2。在上级目录运行：
 
-- **P5**：读 `teacher_gate.json` → 只对 `soft_label_enabled=true` 的 3 个语言用 `teacher_soft_labels.csv`，主目标用 `p_ai_smooth`；Arabic 用 B0 fallback；不要用属性监督；按 `text_id`/`group_id` 避免重复计数和泄漏。
-- **P7/P2**：读 `teacher_val_predictions.csv` 与 `teacher_validation_report.md`；验证融合/阈值只在 val 上做并在测试发布前冻结；Arabic 不启用教师融合；E8 未开启，不要假设有测试时教师日志。
-- **B0 互补性**：blocked；输入契约见 `analysis/e7_pending_b0.json`，不要假设已有结果。
+```powershell
+python P2/baselines.py
+python P2/evaluate.py
+python P2/predict.py
+```
 
-## 复现与核查
+只加载自己生成的 joblib。重跑会刷新模型、计时和预测；如已提交，应先留存原预测及指纹。登记表拒绝同 ID 不同分数。仅复现预测可使用现有模型执行最后一步。
 
-- 只改文档/报告后，最后运行 `node scripts/analyze_e9.mjs` 刷新 `audit/artifact_manifest.csv`、账本与审计 JSON（离线，不调用 API）。
-- **不要重跑** `prepare_dataset`、`make_samples`、`prepare_e4_sample` 或任何 `run_phase`；完整命令顺序与注意事项见 `run_p6.md`。`analyze_e3.mjs` 有副作用，重跑后必须按顺序重跑 E4/E5/E6/E7/E9。
-- `audit/artifact_manifest.csv` 给出除自身外所有 P6 交付文件的 `file,stage,owner,bytes,lines,sha256`；可用它核验产物完整性。
-
-## Git 协作与大文件
-
-- `.gitignore` 默认排除超大原始文件：`cache/`、`audit/teacher_cache.jsonl`、`audit/token_ledger.csv`（合计约 1.3 GB；部分 E4 分片约 180 MB）。如需一起共享，请改用 Git LFS 或网盘，并保留 `artifact_manifest.csv` 校验。
-- 仅本地保留、不入库：`raw_data/`（官方原始 `2_train.json`）、`Task2_*.md` 方案文档、`try_api.py`；如果要从零重跑 `prepare_dataset.mjs`，需把官方原始文件放到 `raw_data/2_train.json`。
-- 本地 `try_api.py` 含明文 API key；仓库内不含 key。建议轮换 key，并改用环境变量 `TEACHER_API_KEY`。
+外部评测：参照 results/A-seed42.json 提供唯一 exp_id、owner、config、split_seed、训练文件与划分 SHA256，以及恰好覆盖验证 ID 的 scores 字典（越大越倾向生成）。运行 python P2/evaluate.py C42.json --output P2/results/C42-val.json。P1 正式划分如采用相同 ID 可用 --split 指定；另存评测输出，不与本次基线混用。B0、KD 与融合未收到实际分数，不登记为已评测。

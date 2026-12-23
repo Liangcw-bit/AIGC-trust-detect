@@ -1,4 +1,0 @@
-language,n_texts,n_calls,n_groups,parse_success,parse_failure_rate,http_failure_rate,truncation_rate,n_valid_min,n_valid_mean,low_n_count,ok_count,low_n_status_count,parse_failed_count,mean_tokens_per_call,token_p50,token_p95,mean_p_ai,predicted_ai_rate,mean_majority,full_agree,mean_entropy,agreement_with_true,macro_f1_vs_true,accuracy_vs_true,human_recall,ai_recall,false_positive_human_as_ai,false_negative_ai_as_human,strong_disagreement_count,high_confidence_wrong_count
-Ancient Greek,4200,42000,700,1,0,0,0,10,10,0,4200,0,0,514.79,499,650,0.6154,0.6833,0.8266,0.3264,0.509,0.8367,0.7772,0.8367,0.96,0.812,28,658,293,293
-Classical Chinese,4200,42000,700,1,0,0,0,10,10,0,4200,0,0,537.42,556,603,0.596,0.67,0.8452,0.4136,0.4484,0.8367,0.7812,0.8367,1,0.804,0,686,318,318
-Latin,4200,42000,700,1,0,0,0,10,10,0,4200,0,0,453.76,446,548,0.6261,0.7186,0.8444,0.3764,0.464,0.8848,0.8343,0.8848,0.9986,0.862,1,483,205,205
