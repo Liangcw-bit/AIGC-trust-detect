@@ -10,6 +10,7 @@ Usage:
 """
 
 import argparse
+import os
 import gzip
 import csv
 import json
@@ -54,6 +55,9 @@ def predict_seed(test, reference_pt: Path, thresholds: dict) -> dict:
 
 
 def main():
+    # 224-core box: default torch thread pool makes per-passage scoring ~10x slower.
+    import torch
+    torch.set_num_threads(int(os.environ.get("P7_TORCH_THREADS", "8")))
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--reference-dir", type=Path, required=True)
     ap.add_argument("--test-json", type=Path, required=True)
