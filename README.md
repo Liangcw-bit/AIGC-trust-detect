@@ -61,7 +61,7 @@ python -m cbow.training.scales
 python -m cbow.evaluation.local_gate
 ~~~
 
-Character 权重和阈值位于 `runs/default42/`，Structure 使用 `runs/structure_v1/full/best.pt`。`runs/gate_scales.json` 保存配套的融合尺度。更换权重时需重新校准，复用原模型时请保留原尺度。
+Character 权重和阈值位于 `runs/character/`，Structure 使用 `runs/structure/best.pt`。`runs/gate_scales.json` 保存配套的融合尺度。更换权重时需重新校准，复用原模型时请保留原尺度。
 
 #### 复核与诊断
 

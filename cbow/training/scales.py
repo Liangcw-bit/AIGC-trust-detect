@@ -7,11 +7,11 @@ from cbow.models import structure as s
 
 
 def main():
-    root=Path("runs/default42")
+    root=Path("runs/character")
     with (root/"val_scores.csv").open() as f:
         char=list(csv.DictReader(f))
     cm=json.loads((root/"metrics.json").read_text())
-    ck=torch.load("runs/structure_v1/full/best.pt",map_location="cpu")
+    ck=torch.load("runs/structure/best.pt",map_location="cpu")
     nets=[]
     for state in ck["weights"]:
         m=s.StructureCBOW()

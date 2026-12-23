@@ -12,7 +12,7 @@ from cbow.models.structure import CONFIG, Data, StructureCBOW, loader, losses, e
 
 def experiment(fold,root,mode):
     dataset.DATA=Path("data/processed") if fold=="full" else Path("data/lolo")/fold
-    out=root/fold
+    out=Path("runs/structure") if fold=="full" else root/fold
     ds=Data("val")
     nets=[]
     for _ in range(2):
@@ -85,7 +85,7 @@ if __name__=="__main__":
     a=p.parse_args()
     folds=["F1","F2","F3","F4"]
     jobs={"all":["full"]+folds,"lolo":folds}.get(a.scope,[a.scope])
-    root=Path("runs/structure_v1")
+    root=Path("runs/lolo_structure")
     reports={f:experiment(f,root,a.mode) for f in jobs}
     if len(jobs)>=4:
         print("LOLO Macro-F1",mean(reports[f]["cross"]["calibrated"]["macro_f1"] for f in folds))

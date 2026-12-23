@@ -79,5 +79,5 @@ def run(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=Path("runs/default42"))
+    parser.add_argument("--out", type=Path, default=Path("runs/character"))
     run(parser.parse_args().out)

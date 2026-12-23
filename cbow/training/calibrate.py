@@ -41,7 +41,7 @@ def score(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=Path("runs/default42"))
+    parser.add_argument("--out", type=Path, default=Path("runs/character"))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     path = args.out / "val_scores.csv"

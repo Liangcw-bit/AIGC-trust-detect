@@ -33,7 +33,7 @@ def gates(a,b,y,r):
 
 @torch.no_grad()
 def main(stress):
-    ck=torch.load("runs/structure_v1/full/best.pt",map_location="cpu")
+    ck=torch.load("runs/structure/best.pt",map_location="cpu")
     nets=[]
     for state in ck["weights"]:
         m=s.StructureCBOW()
@@ -48,9 +48,9 @@ def main(stress):
     d=DocumentDataset("val")
     assert len(d)==3600 and all(a["text"]==z["text"] and a["label"]==z["label"]
                                for a,z in zip(ds.rows,d.rows))
-    state=torch.load("runs/default42/best.pt",map_location="cpu")
+    state=torch.load("runs/character/best.pt",map_location="cpu")
     assert state["vocab"]==d.vocab
-    cm=json.load(open("runs/default42/metrics.json"))
+    cm=json.load(open("runs/character/metrics.json"))
     nets=[]
     for k in "HG":
         m=LocalCBOW(len(d.vocab),d.pad)

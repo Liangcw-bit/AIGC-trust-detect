@@ -8,7 +8,7 @@ import torch
 from cbow.models.character import LocalCBOW, document_losses
 from cbow.data.prepare import normalize
 
-RUN = Path("runs/default42")
+RUN = Path("runs/character")
 
 
 
@@ -55,7 +55,7 @@ def load_gate():
     C_SCALE,S_SCALE=scales["character"],scales["structure"]
     assert C_SCALE>0 and S_SCALE>0
     char=Detector(json.loads((RUN/"metrics.json").read_text()))
-    ck=torch.load("runs/structure_v1/full/best.pt",map_location="cpu")
+    ck=torch.load("runs/structure/best.pt",map_location="cpu")
     assert ck["config"]==s.CONFIG
     nets=[]
     for w in ck["weights"]:

@@ -26,7 +26,7 @@ def main():
     d=DocumentDataset("val")
     assert len(d)==3600 and all(x["text"]==z["text"] and x["label"]==z["label"] for x,z in zip(ds.rows,d.rows))
     y=np.array([r["label"] for r in ds.rows])
-    ck=torch.load("runs/structure_v1/full/best.pt",map_location="cpu")
+    ck=torch.load("runs/structure/best.pt",map_location="cpu")
     nets=[]
     for state in ck["weights"]:
         m=s.StructureCBOW()
@@ -35,9 +35,9 @@ def main():
     rows,_=s.evaluate(nets,ds)
     b=np.array([r["score"] for r in rows])-ck["tau"]
     b/=np.median(abs(b))
-    state=torch.load("runs/default42/best.pt",map_location="cpu")
+    state=torch.load("runs/character/best.pt",map_location="cpu")
     assert state["vocab"]==d.vocab
-    tau=json.load(open("runs/default42/metrics.json"))["threshold"]
+    tau=json.load(open("runs/character/metrics.json"))["threshold"]
     nets=[]
     for k in "HG":
         m=LocalCBOW(len(d.vocab),d.pad)
