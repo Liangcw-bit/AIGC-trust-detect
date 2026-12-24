@@ -21,41 +21,65 @@ def folds(val):
     return {g: j % 5 for groups in by_language.values() for j, g in enumerate(sorted(groups))}
 
 
-def check(val, rows, experiment_ids):
-    """Fit thresholds and stacking on four folds. Score the fifth once per rotation."""
+def _stack(columns, y):
+    """Last rows belong to the held fold. Return margins against the fitted cutoff."""
+    x = np.column_stack(columns)
+    model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0))
+    model.fit(x[:len(y)], y)
+    logits = model.decision_function(x).tolist()
+    cut = best_threshold(y, logits[:len(y)])
+    return [z - cut for z in logits[len(y):]]
+
+
+def crossfit(val, rows, experiment_ids, control=None):
+    """Fit on four folds per rotation. No held-fold labels enter its calibration."""
+    if rows.keys() != val.keys() or (control is not None and control.keys() != val.keys()):
+        raise ValueError("Scores must cover exactly the validation IDs")
     fold = folds(val)
     by_language = defaultdict(list)
     for i, s in val.items():
         by_language[s.language].append(i)
-    pred = {name: {} for name in ["B0-global", "B0-lang", *experiment_ids]}
+    margins = defaultdict(dict)
+    sources = {"B0": {i: rows[i]["s"] for i in val}}
+    if control is not None:
+        sources["A"] = control
     for held in range(5):
         fit = [i for i in val if fold[val[i].group] != held]
-        tau = best_threshold([val[i].label for i in fit], [rows[i]["s"] for i in fit])
+        cuts = {k: best_threshold([val[i].label for i in fit], [v[i] for i in fit])
+                for k, v in sources.items()}
         for ids in by_language.values():
             fit_ids = [i for i in ids if fold[val[i].group] != held]
             eval_ids = [i for i in ids if fold[val[i].group] == held]
             order = fit_ids + eval_ids
             n = len(fit_ids)
             y = [val[i].label for i in fit_ids]
-            raw = [rows[i]["s"] for i in order]
-            local_tau = best_threshold(y, raw[:n])
-            for i in eval_ids:
-                pred["B0-global"][i] = int(rows[i]["s"] > tau)
-                pred["B0-lang"][i] = int(rows[i]["s"] > local_tau)
+            columns = {name: [source[i] for i in order] for name, source in sources.items()}
+            for name, values in columns.items():
+                local = best_threshold(y, values[:n])
+                for i in eval_ids:
+                    margins[name + "-global"][i] = sources[name][i] - cuts[name]
+                    margins[name + "-lang"][i] = sources[name][i] - local
+            base = {"": ("B0-lang", [columns["B0"]])}
+            if control is not None:
+                pair = [columns["A"], columns["B0"]]
+                margins["A+B0"].update(zip(eval_ids, _stack(pair, y)))
+                base["A+"] = ("A+B0", pair)
             for exp in experiment_ids:
                 probs = [rows[i][f"p_s:{exp}"] for i in order]
-                if all(p is None for p in probs):
-                    for i in eval_ids:
-                        pred[exp][i] = pred["B0-lang"][i]
+                if any(p is None for p in probs):
+                    if not all(p is None for p in probs):
+                        raise ValueError("Partial student coverage for language")
+                    for prefix, (fallback, _) in base.items():
+                        margins[prefix + exp].update((i, margins[fallback][i]) for i in eval_ids)
                     continue
-                clipped = np.clip(probs, 1e-7, 1 - 1e-7)
-                x = np.column_stack((raw, [log(p / (1-p)) for p in clipped]))
-                model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0))
-                model.fit(x[:n], y)
-                logits = model.decision_function(x).tolist()
-                cut = best_threshold(y, logits[:n])
-                for i, z in zip(eval_ids, logits[n:]):
-                    pred[exp][i] = int(z > cut)
+                logits = [log(p / (1-p)) for p in np.clip(probs, 1e-7, 1 - 1e-7)]
+                for prefix, (_, inputs) in base.items():
+                    margins[prefix + exp].update(zip(eval_ids, _stack([*inputs, logits], y)))
+    return dict(margins)
+
+
+def check(val, rows, experiment_ids):
+    margins = crossfit(val, rows, experiment_ids)
     return [dict(model=name, language=lang, macro_f1=stats["macro_f1"])
-            for name, predictions in pred.items()
-            for lang, stats in evaluate(val, predictions, .5).items()]
+            for name, values in margins.items()
+            for lang, stats in evaluate(val, values, 0.).items()]

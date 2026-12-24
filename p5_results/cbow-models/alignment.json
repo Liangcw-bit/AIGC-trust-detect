@@ -1,0 +1,24 @@
+{
+  "split_sha256": "b12cd50c6e086ba9974eb3ff4fc7efa3c4df96d0e1488d8abd430fe11c944cb2",
+  "source_sha256": "260d503c5e1451f6964c25df2071ce88b66c76aa31de96c63c2bb44c3ba61840",
+  "vocab_sha256": "6f7fcb915646f9d9e42e607376a299f2fc9aa463522e1b583e1053797532a2ab",
+  "vocab_size": 7823,
+  "p1_groups_by_p2_and_p34_split": {
+    "train_in_upstream_train": 1957,
+    "train_in_upstream_holdout": 421,
+    "train_in_upstream_val": 422,
+    "val_in_upstream_train": 429,
+    "val_in_upstream_val": 94,
+    "val_in_upstream_holdout": 77
+  },
+  "enabled": [
+    "Ancient Greek",
+    "Classical Chinese",
+    "Latin"
+  ],
+  "teacher_targets": 12600,
+  "development_rows": {
+    "train": 16800,
+    "val": 3600
+  }
+}

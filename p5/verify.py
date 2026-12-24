@@ -12,7 +12,16 @@ from zipfile import ZipFile
 from .metrics import best_threshold
 from .pack import pack
 from .predict import Predictor
-from .run import digest, dump
+from .run import digest, dump, experiment_id
+
+
+def interior_cut(scores, threshold):
+    """Keep the validation decisions while avoiding a tie on the CPU/GPU boundary."""
+    upper = min((s for s in scores if s > threshold), default=None)
+    if upper is None or threshold < min(scores):
+        return threshold
+    midpoint = threshold + (upper - threshold) / 2
+    return midpoint if midpoint < upper else threshold
 
 
 def check_text(path, texts, rows, seed, model):
@@ -21,7 +30,11 @@ def check_text(path, texts, rows, seed, model):
     from .reference import ReferenceScorer
 
     torch.set_num_threads(2)
-    scorer = ReferenceScorer(path / f"twin-{seed}.pt")
+    if model.meta["model_version"].startswith("cbow-p1-"):
+        from .bridge import CharacterScorer
+        scorer = CharacterScorer(path / f"cbow-{seed}.pt", model.meta["model_version"])
+    else:
+        scorer = ReferenceScorer(path / f"twin-{seed}.pt")
     if scorer.version != model.meta["model_version"]:
         raise ValueError("Different reference checkpoint")
     selected = {(r["language"], r["y_true"]): r for r in rows}
@@ -65,7 +78,7 @@ def verify(directory, out, reference=None, texts=None):
                 raise ValueError("Invalid validation row")
         latencies = {}
         for name in manifest["config"]["experiments"]:
-            exp = f"{name}-seed{seed}"
+            exp = experiment_id(manifest["config"], name, seed)
             model = Predictor(directory / f"{exp}.json", version)
             start = perf_counter()
             for r in rows:
@@ -82,8 +95,9 @@ def verify(directory, out, reference=None, texts=None):
         thresholds = {}
         for lang in sorted({r["language"] for r in rows}):
             subset = [r for r in rows if r["language"] == lang]
-            thresholds[lang] = best_threshold([int(r["y_true"]) for r in subset],
-                                               [float(r["s"]) for r in subset])
+            values = [float(r["s"]) for r in subset]
+            cutoff = best_threshold([int(r["y_true"]) for r in subset], values)
+            thresholds[lang] = interior_cut(values, cutoff) if version.startswith("cbow-p1-") else cutoff
         output = [dict(id=r["text_id"], label=int(float(r["s"]) > thresholds[r["language"]]))
                   for r in rows]
         path = out / f"VALIDATION-ONLY-{seed}.zip"
@@ -95,7 +109,8 @@ def verify(directory, out, reference=None, texts=None):
         report = dict(model_version=version, status="validation_only", thresholds=thresholds,
                       rows=len(rows), zip_sha256=digest(path), replay_us_per_row=latencies)
         if reference:
-            student = Predictor(directory / f"K2-seed{seed}.json", version)
+            exp = experiment_id(manifest["config"], "K2", seed)
+            student = Predictor(directory / f"{exp}.json", version)
             report["raw_text_checks"] = check_text(reference, texts, rows, seed, student)
         print(report)
         dump(out / f"dryrun-{seed}.json", report)

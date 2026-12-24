@@ -1,0 +1,96 @@
+{
+  "config": {
+    "version": "p1-cbow-v1",
+    "prefix": "CBOW-P1-",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 60,
+    "lr": 0.01,
+    "experiments": {
+      "K1": {
+        "kd_weight": 0.0,
+        "confidence": "all"
+      },
+      "K2": {
+        "kd_weight": 0.5,
+        "confidence": "all"
+      },
+      "K2-light": {
+        "kd_weight": 0.1,
+        "confidence": "all"
+      },
+      "K2-downweight": {
+        "kd_weight": 0.5,
+        "confidence": "downweight"
+      },
+      "K2-high": {
+        "kd_weight": 0.5,
+        "confidence": "high"
+      },
+      "K1-rank": {
+        "kd_weight": 0.0,
+        "confidence": "all",
+        "rank_weight": 0.1
+      },
+      "K2-light-rank": {
+        "kd_weight": 0.1,
+        "confidence": "all",
+        "rank_weight": 0.1
+      }
+    }
+  },
+  "torch": "2.6.0+cu124",
+  "sklearn": "1.7.2",
+  "model_versions": {
+    "42": "cbow-p1-seed42-e10-b8a9c85e2c05",
+    "43": "cbow-p1-seed43-e10-559a627cdf8e",
+    "44": "cbow-p1-seed44-e10-c4932cbdb216"
+  },
+  "enabled": [
+    "Ancient Greek",
+    "Classical Chinese",
+    "Latin"
+  ],
+  "n_targets": 12600,
+  "inputs_sha256": {
+    "p1/reports/split.json": "b12cd50c6e086ba9974eb3ff4fc7efa3c4df96d0e1488d8abd430fe11c944cb2",
+    "teacher_gate.json": "00377c328c5922fe3b58ce16175f29bfe8a86eb61469b59130c914f2161f613e",
+    "teacher_soft_labels.csv": "bdbfb62ad88003d8e442103846d60c0949680533b059a8dc38d0e326cfb5d534",
+    "scores-42.csv": "bc1614abb4779e77d3de09ae8b07dc1b4fa4b963646e7d2ca29a92b2c4a15642",
+    "scores-43.csv": "92c3a62151eda9bdd27fc71a3544162f34a82f112103fe427aafecb04e128e67",
+    "scores-44.csv": "889f485bfa30be04f3c2cd2b24b66d1f448ad5604987765dfd66514d1a586767"
+  },
+  "outputs_sha256": {
+    "CBOW-P1-K1-rank-seed42.json": "dc18896e39f86cf9d74bdacfbafdd381778a5528445e7b88f9124d4d5b0bfc29",
+    "CBOW-P1-K1-rank-seed43.json": "894a487dbc7601c78990f93156f6b32225fdc6498798d8395cf5d9aeebdccea6",
+    "CBOW-P1-K1-rank-seed44.json": "a27b71680ca78e523ed557c23b689cad237706b298858f99cf177725342f4407",
+    "CBOW-P1-K1-seed42.json": "45891a92611b56820aef3de4c21c69d58021c87ba24be72f9fe75cf2baf4039f",
+    "CBOW-P1-K1-seed43.json": "e78166f29812218d7d924080cdcdac2938aabcc40f12fda022f16a3c253249e4",
+    "CBOW-P1-K1-seed44.json": "05216885e7d9b3cdd0b8279c68b5c7d23386b0f22f5f9d5353047e664ba4a6d0",
+    "CBOW-P1-K2-downweight-seed42.json": "8bcf2e69c6d4b271bd4bbc4c700b413181749f8b1ba10fbb94702ca2bb3270d3",
+    "CBOW-P1-K2-downweight-seed43.json": "c42928297a77d4c9f65e66c0954f389a405b3b28feb3ea4016eff2c71020291a",
+    "CBOW-P1-K2-downweight-seed44.json": "0e25ea38bf8b0fdd8c98a0da4c1eedd0e45d4229fcbc847358596b0d9dd6470b",
+    "CBOW-P1-K2-high-seed42.json": "79159487da5d51a2518f6ae4c3d6e6d8bf24265b33cc07c1c765ee2c0ade79db",
+    "CBOW-P1-K2-high-seed43.json": "70d3ee466396c300e5db5a9870d4364f17885bbb7f593ed442d175942cb2eb59",
+    "CBOW-P1-K2-high-seed44.json": "9e58aaaa187b9dcb4fb9034e0783d546e76ec54de3b1bfbbd9d9cde369b327d8",
+    "CBOW-P1-K2-light-rank-seed42.json": "172099c2146ef6f09deebdc307e9d1e303a6278a4958a8c8cc73756c9e6d936d",
+    "CBOW-P1-K2-light-rank-seed43.json": "9eb615df6c0b6231db0abd8cffd4481100a0de8d348e4601d1126910d5bc1329",
+    "CBOW-P1-K2-light-rank-seed44.json": "b42c877cdec88e5ac02a6256cda0500708087b1c826b13d87db19ed63ffc6a6b",
+    "CBOW-P1-K2-light-seed42.json": "0ab3c858b5aba59351a2ed01b07ff0c52bc1352065d5f88ff6269bfeee563abb",
+    "CBOW-P1-K2-light-seed43.json": "ad640943429dbda521c33776c9a76e6f3d27f08c8124a5fd311a9fff918e05e8",
+    "CBOW-P1-K2-light-seed44.json": "82c821263dae3089e5d051478736eb0597dd5eed75f118e62ffdc79724d2969d",
+    "CBOW-P1-K2-seed42.json": "f545b24eb9a335e6d24c7004559c929dfda00998f3bfb9e813919e11d44eb7d9",
+    "CBOW-P1-K2-seed43.json": "fc6d0f4df03bfa32293a72f18150d555da7f42fad7da1d0a4a4dde11356215c9",
+    "CBOW-P1-K2-seed44.json": "344c54ef4bd12cb36cc3bed1367afad8eb715e9f96a82022ecd588a2964d09c2",
+    "experiments.csv": "d66a6356fe76a163dde8198adb52864801d53269a8b0e25acd4dea8429978d64",
+    "fusion_cv.csv": "4cfddb91f9db0b1684789fec9c3829f3673080a9f1d73f032c4c88c6298e8080",
+    "metrics.csv": "05226e29f3df1cea565960a95abd160280fe99256632abeabc07497b262c7c6a",
+    "summary.csv": "9dd0e35af0b9bef8371150899306f64de403c7ff634410e83c5492126583b251",
+    "val-42.csv.gz": "ba752f8e80fe9b92ec8d67ea5bd2b3e41d4d6415b8018aa73709f69f303e4b81",
+    "val-43.csv.gz": "5ba0a36605e2e66315b2a4501392445800b38d3a0101d2b63a4a6e8715a12190",
+    "val-44.csv.gz": "ec1c0596429923e7e6932ebdd18f13438b9ebe010c4698eead553c6e53edae99"
+  }
+}
