@@ -1,0 +1,13 @@
+{
+  "split_sha256": "b12cd50c6e086ba9974eb3ff4fc7efa3c4df96d0e1488d8abd430fe11c944cb2",
+  "extractor_sha256": "8977b488649ec5f4bd40b44ae26dff3a99283df7f2a1fb6910964658f59643d7",
+  "n_train": 16800,
+  "n_val": 3600,
+  "outputs_sha256": {
+    "known.csv": "eee89a80843c6be7b6163a5be04b74ac2a5c8aa8b2c33cca4bf04627f1633b68",
+    "lolo.csv": "1c81342e773bf37e54f0d5be9a6e9e1ba633fd63dfc642cade4198ca2744d58a",
+    "model.json": "82ba74079c335fc881efb04468586e9fe7d37988933e752b3ebe61f6b4982fb5",
+    "train_stats.csv": "690096629c9807fa1fa197e5d7a89981de8fe79fe48d43553fd0ac257eb86ae2",
+    "val.csv.gz": "7c12cac50613ba0fd36145dcf7afc7088280a43fe8bba9f01f50d9f02c3b5138"
+  }
+}
