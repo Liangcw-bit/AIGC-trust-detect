@@ -1,0 +1,43 @@
+{
+  "version": "p1-cbow-v1",
+  "prefix": "CBOW-P1-",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 60,
+  "lr": 0.01,
+  "experiments": {
+    "K1": {
+      "kd_weight": 0.0,
+      "confidence": "all"
+    },
+    "K2": {
+      "kd_weight": 0.5,
+      "confidence": "all"
+    },
+    "K2-light": {
+      "kd_weight": 0.1,
+      "confidence": "all"
+    },
+    "K2-downweight": {
+      "kd_weight": 0.5,
+      "confidence": "downweight"
+    },
+    "K2-high": {
+      "kd_weight": 0.5,
+      "confidence": "high"
+    },
+    "K1-rank": {
+      "kd_weight": 0.0,
+      "confidence": "all",
+      "rank_weight": 0.1
+    },
+    "K2-light-rank": {
+      "kd_weight": 0.1,
+      "confidence": "all",
+      "rank_weight": 0.1
+    }
+  }
+}

@@ -16,6 +16,10 @@ from .metrics import best_threshold, evaluate, score
 from .model import Student, train
 
 
+def experiment_id(config, name, seed):
+    return f"{config.get('prefix', '')}{name}-seed{seed}"
+
+
 def dump(path, obj):
     path.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n", encoding="utf8")
 
@@ -53,7 +57,7 @@ def run_seed(samples, enabled, targets, scores, version, config, seed, out):
                     pred_b0=int(raw[i] > tau)) for i, s in val.items()}
     results = {"B0-zero": evaluate(val, raw, 0.), "B0": evaluate(val, raw, tau)}
     for name, params in config["experiments"].items():
-        exp_id = f"{name}-seed{seed}"
+        exp_id = experiment_id(config, name, seed)
         options = dict(seed=seed, lr=config["lr"], epochs=config["epochs"], **params)
         model = train(samples, scores, targets, enabled, **options)
         # Use the deployable CPU implementation for every validation prediction.
@@ -72,7 +76,7 @@ def run_seed(samples, enabled, targets, scores, version, config, seed, out):
              student=student.to_dict(), status="validation_only"))
     data = table(list(rows.values())).encode()
     (out / f"val-{seed}.csv.gz").write_bytes(gzip.compress(data, mtime=0))
-    ids = [f"{name}-seed{seed}" for name in config["experiments"]]
+    ids = [experiment_id(config, name, seed) for name in config["experiments"]]
     return results, check(val, rows, ids)
 
 
@@ -82,7 +86,7 @@ def summarize(reports, config, out):
     for name, slices in first.items():
         for seed, result in reports.items():
             metrics = result[name]
-            exp_id = f"{name}-seed{seed}"
+            exp_id = experiment_id(config, name, seed)
             for language, row in metrics.items():
                 matrices.append(dict(exp_id=exp_id, language=language, **row))
             per_lang = {k: v["macro_f1"] for k, v in metrics.items() if k != "overall"}
@@ -122,6 +126,12 @@ def run(root, score_dir, config_path, out):
     for seed in config["seeds"]:
         path = score_dir / f"scores-{seed}.csv"
         version, scores = load_scores(path, samples)
+        if config["version"] == "p1-cbow-v1":
+            report = json.loads((score_dir / f"train-{seed}.json").read_bytes())
+            if (version != report["model_version"] or not version.startswith(f"cbow-p1-seed{seed}-")
+                    or report["checkpoint_sha256"] != digest(score_dir / f"cbow-{seed}.pt")
+                    or inputs["p1/reports/split.json"] != "b12cd50c6e086ba9974eb3ff4fc7efa3c4df96d0e1488d8abd430fe11c944cb2"):
+                raise ValueError("Unexpected P1 split, seed or Character CBOW checkpoint")
         if version in versions.values():
             raise ValueError("Expected a distinct B0 model version per seed")
         versions[seed] = version

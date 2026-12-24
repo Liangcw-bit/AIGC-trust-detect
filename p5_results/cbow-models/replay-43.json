@@ -1,0 +1,8 @@
+{
+  "seed": 43,
+  "rows": 3600,
+  "delegated": 0,
+  "max_ce_error": 9.059906005859375e-06,
+  "max_probability_error": 1.6408782435417546e-05,
+  "threshold_flips": 0
+}

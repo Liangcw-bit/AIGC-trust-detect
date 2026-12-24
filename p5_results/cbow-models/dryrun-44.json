@@ -1,0 +1,22 @@
+{
+  "model_version": "cbow-p1-seed44-e10-c4932cbdb216",
+  "status": "validation_only",
+  "thresholds": {
+    "Ancient Greek": 0.051544785499572754,
+    "Arabic": -0.01792287826538086,
+    "Classical Chinese": -0.0003936290740966797,
+    "Latin": -9.608268737792969e-05
+  },
+  "rows": 3600,
+  "zip_sha256": "83facb3eed5e650d8c16262102ab7e077275ec8e0bb45248be927e96d19733cb",
+  "replay_us_per_row": {
+    "CBOW-P1-K1-seed44": 10.23,
+    "CBOW-P1-K2-seed44": 10.55,
+    "CBOW-P1-K2-light-seed44": 10.12,
+    "CBOW-P1-K2-downweight-seed44": 10.26,
+    "CBOW-P1-K2-high-seed44": 10.42,
+    "CBOW-P1-K1-rank-seed44": 10.33,
+    "CBOW-P1-K2-light-rank-seed44": 10.37
+  },
+  "raw_text_checks": 8
+}
