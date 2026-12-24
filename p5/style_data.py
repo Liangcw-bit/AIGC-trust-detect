@@ -11,6 +11,7 @@ import numpy as np
 from .data import load_split
 from .run import digest, table
 from .style import features
+from .rhythm import rhythm
 
 
 def documents(path, samples):
@@ -31,17 +32,22 @@ def documents(path, samples):
     return texts
 
 
-def build(root, out, workers):
+def extended(text):
+    return {**features(text), **rhythm(text)}
+
+
+def build(root, out, workers, relative=False):
     split = root / "p1/reports/split.json"
     samples = load_split(split)
     texts = documents(root / "data/texts.jsonl", samples)
     with ProcessPoolExecutor(workers) as pool:
-        rows = list(pool.map(features, (texts[i] for i in samples), chunksize=64))
+        rows = list(pool.map(extended if relative else features, (texts[i] for i in samples), chunksize=64))
     names = list(rows[0])
     x = np.array([[row[k] for k in names] for row in rows])
     with out.open("xb") as f:
         np.savez_compressed(f, x=x, names=names, ids=list(samples), split=digest(split),
-                            extractor=digest(Path(__file__).with_name("style.py")))
+                            extractor=digest(Path(__file__).with_name("style.py")),
+                            relative=digest(Path(__file__).with_name("rhythm.py")) if relative else "")
 
 
 def evidence(samples, x, names):
@@ -63,5 +69,6 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path(".local/p1"))
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--relative", action="store_true")
     args = p.parse_args()
-    build(args.root, args.out, args.workers)
+    build(args.root, args.out, args.workers, args.relative)

@@ -29,3 +29,65 @@ python -m unittest discover -s tests -q
 ```
 
 单篇入口为 `StyleDetector(Path("p5_results/style1/model.json")).one(text)`，从 `p5.style` 导入。不需要其他分支的运行时代码。导出的 3,600 个验证分数已逐项与 sklearn 核对。阈值按验证集选取，分数为未校准的分类器输出。
+
+## 第二轮 · 相对重复特征和跨语言验证
+
+第一轮留出的阿拉伯语有 150 篇人类原文，模型一篇也没认出。字符种类、分词和标点习惯跨语言变化大，因此尝试描述一篇内部的相对变化。在原 46 项上增加 35 项，统计重复片段的间距、跨半篇分布、八个等分区间的多样性变化，以及短重复延伸成长重复的比例。只在提取这些新特征时分解 Unicode 字符、保留字母。特征与训练集证据见 [rhythm.py](p5/rhythm.py) 和 [train_stats.csv](p5_results/style2/train_stats.csv)。
+
+### 留一语言消融
+
+在训练集内部按各语言原文组 ID 排序取前 1/5 作临时验证，每次仅用其余三语言训练并校准。再用第一轮相同的四个语言划分验证。两列均为四种语言的 macro-F1 等权均值。
+
+| 特征与模型 | [训练集内部](p5_results/style2/train_screen.csv) | [P1 验证集](p5_results/style2/lolo.csv) |
+|---|---:|---:|
+| 仅第一轮特征，梯度提升 | 0.6166 | 0.6164 |
+| 仅相对重复，梯度提升 | 0.6470 | 0.6336 |
+| 合并特征，梯度提升 | 0.6593 | 0.6652 |
+| 合并特征，ExtraTrees | **0.7174** | **0.7030** |
+
+未知语言保留 ExtraTrees，80 棵树，叶子至少 12 个样本，按类别平衡权重。古希腊语由 0.7134 升至 0.9359，拉丁语由 0.8409 升至 0.8946。阿拉伯语由 0.4431 升至 0.5201，但仍漏掉 330 篇生成文本。古汉语由 0.4683 降至 0.4614，只识别出 1/150 篇人类原文。两种语言单用相对特征反而达到 0.5875 和 0.5767。没有按留出语言的标签单独选路或调整阈值。恒判 AI 在这里的 0.4545 取决于 1:5 的类别比例。四种文字的结果不足以推断梵文表现。
+
+### 已知语言与协作效果
+
+[分组五折结果](p5_results/style2/known.csv)沿用第一轮协议。A 按 P1 划分重训，防止直接用 P2 现有权重时的组重叠，详见[划分核对](P5_HANDOFF.md)。两个实验均使用真实训练标签，旧 KD-L 保持关闭。没有增加教师调用、修改其他分支代码或要求他人重新产出分数。
+
+| 方案 | 第一轮 | 第二轮 |
+|---|---:|---:|
+| P5 单独 | 0.92126 | 0.93922 |
+| B0 + P5 | 0.94560 | 0.95257 |
+| A + P5 | 0.98457 | **0.98465** |
+
+已知语言保留 A + Style-2。相对 A 单独使用的 51 个错误，修正 29 个、新增 9 个，净少 20 个，其中古汉语少 16 个、古希腊语少 3 个、阿拉伯语少 1 个。两轮融合都错 31 篇，第二轮将人类判为 AI 从 12 篇减至 8 篇，将 AI 判为人类从 19 篇增至 23 篇。选择第二轮主要依据是独立模型、B0 融合与迁移均值的改善。
+
+[补充评测](p5_results/style_audit.json)使用 seed 42 的 A 与以下对照。
+
+- 固定 P7 当前参考 TwinCharLM 的三组归档分数，按同一五折重新校准分语言阈值后多数投票为 0.90952。每个种子加入 Style-2 并按语言拟合逻辑回归，再多数投票为 0.95347，错误从 180 减至 93。这里用验证折模拟集成。P7 现有脚本仍走原参考模型，遇未知语言直接判 1，新模型不会自动生效。
+- 按语言分层、原文组为单位配对重抽样 2,000 次。A + Style-2 相对 A 的 macro-F1 差值的 95% 分位区间为 [0.00445, 0.01588]，相对 A + Style-1 为 [−0.00434, 0.00459]。两轮融合间的微小差距没有明确优势。区间基于固定折外预测，未重训或校正模型选择偏差。
+- 只把每个评估折的空白连续段折叠为单空格，保持校准不变，A + Style-2 降至 0.97911。推理应传入原始正文。后续优先在训练集内做版式扰动和跨来源验证，并评估不依赖目标语言标签的阈值稳定性。
+
+### 使用和复现
+
+已归档[数值权重与校验值](p5_results/style2/manifest.json)，使用 requirements-p5.txt 中的版本。已知语言由 P1 的原始语言名匹配，其他值走森林。传给 P7 的单篇结果包括 p_s、exp_id、config_version、score、route 和 label。p_s 是结构模型的 AI 分数，已知语言最终决策还融合了 A。两条路径的分数尺度不同。已有 KD-L、B0 与交接接口均保留。
+
+```python
+from p5.detector import Detector
+
+detector = Detector()
+result = detector.one("Latin", "Ars longa, vita brevis.")
+```
+
+独立命令读取包含 id、language、text 的 JSON 数组，按输入顺序打包 prediction.json，条目只含 id、label。目录下已有同名 ZIP 时拒绝覆盖。每次只对单篇计算特征和分数。没有运行官方测试集或对 P1 留出集打分。
+
+```bash
+python -m p5.detector --input runs/example.json --out runs/example.zip
+```
+
+从 P1 开发集和仓库归档的对照分数复现，使用尚不存在的缓存和输出目录。各折评估完成后，部署模型在全部训练文本上训练，并用全部验证文本拟合部署阈值和融合参数。val.csv.gz 的 fused_score 包含全验证集校准信息，不能用于报告折外成绩或作为新的独立上游分数。导出后两条路径各逐篇回放 3,600 次，校验原模型分数和标签。
+
+```bash
+python -m p5.style_data --relative --out .local/style2.npz
+python -m p5.transfer --cache .local/style2.npz --out runs/style2
+python -m p5.freeze_style --cache .local/style2.npz --out runs/style2
+python -m p5.style_audit --model runs/style2 --out runs/style_audit.json
+python -m unittest discover -s tests -q
+```

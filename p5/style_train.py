@@ -19,13 +19,16 @@ from .style import tree_score
 from .style_data import evidence
 
 
-def load(root, cache):
+def load(root, cache, relative=False):
     path = root / "p1/reports/split.json"
     samples = load_split(path)
     with np.load(cache, allow_pickle=False) as c:
         if (c["split"].item() != digest(path) or c["ids"].tolist() != list(samples)
                 or c["extractor"].item() != digest(Path(__file__).with_name("style.py"))):
             raise ValueError("Feature cache does not match split or extractor")
+        expected = digest(Path(__file__).with_name("rhythm.py")) if relative else ""
+        if str(c.get("relative", "")) != expected:
+            raise ValueError("Wrong relative feature version")
         x, names = c["x"], c["names"].tolist()
     if x.shape != (len(samples), len(names)) or not np.isfinite(x).all():
         raise ValueError("Bad feature matrix")

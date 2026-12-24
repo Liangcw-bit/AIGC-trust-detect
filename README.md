@@ -1,6 +1,8 @@
 # Task 2 · P5 轻量蒸馏学生
 
-**2026-12-24 更新** · [最新 P5 交接、三种子结果与复现命令](P5_HANDOFF.md)
+**最新候选为 [P5 Style-2](P5_OPTIMIZATION.md)**。已知语言采用字符 SVM 与单篇结构分数融合，验证集分组五折 macro-F1 为 0.98465。未知语言采用结构特征森林，四折留一语言均值 0.7030，梵文效果未知。可通过 `p5.detector` 独立推理。P7 当前入口保持原样。
+
+**2026-12-24 KD 对照** · [CBOW 与 KD 交接、三种子结果与复现命令](P5_HANDOFF.md)
 
 已按 P1 划分重训 P3/P4 的 Character CBOW 和 P2 的字符 SVM。五折验证中，字符 SVM 为 0.9747，分语言 B0 为 0.9044，B0 + K2-high 为 0.9045。KD 增益未通过 G2。[新权重](p5_results/cbow-models/)和[学生结果](p5_results/cbow/)供 P7 复核。请按版本配套使用。
 

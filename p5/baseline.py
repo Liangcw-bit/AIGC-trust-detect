@@ -13,6 +13,13 @@ from sklearn.svm import LinearSVC
 from .run import digest, dump
 
 
+def character_features():
+    return make_pipeline(
+        HashingVectorizer(analyzer="char", ngram_range=(2, 3), lowercase=False,
+                          alternate_sign=False, n_features=2**19, dtype=np.float32),
+        TfidfTransformer(sublinear_tf=True))
+
+
 def fit(data, out):
     audit = json.loads((data / "alignment.json").read_bytes())
     with (data / "train.jsonl").open() as f:
@@ -23,10 +30,7 @@ def fit(data, out):
             or len(train) != 16800 or len(val) != 3600):
         raise ValueError("Partition mismatch")
     out.mkdir(parents=True, exist_ok=False)
-    features = make_pipeline(
-        HashingVectorizer(analyzer="char", ngram_range=(2, 3), lowercase=False,
-                          alternate_sign=False, n_features=2**19, dtype=np.float32),
-        TfidfTransformer(sublinear_tf=True))
+    features = character_features()
     x = features.fit_transform([r["text"] for r in train])
     y = [r["label"] for r in train]
     valid = features.transform([r["text"] for r in val])
